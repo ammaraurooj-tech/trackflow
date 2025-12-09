@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources - FinFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <style>
+    body { font-family: var(--font-sans); }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-fixed);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: var(--space-md) 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .navlinks {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .navlinks a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+    .navlinks a:hover { color: var(--primary); }
+    .hero-section {
+      padding: 8rem 0 4rem;
+      background: var(--bg-secondary);
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-lg);
+    }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-xl);
+      padding: var(--space-3xl) 0;
+    }
+    .resource-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--transition-base);
+    }
+    .resource-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .resource-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .resource-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--text-primary);
+    }
+    .resource-description {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-md);
+    }
+    .resource-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+    }
+    .calculator-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+    }
+    .calc-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .calc-input {
+      width: 100%;
+      padding: var(--space-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-md);
+      background: var(--bg-secondary);
+    }
+    .calc-result {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      padding: var(--space-md);
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">FinFlow</a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">Resources & Learning</h1>
+      <p style="font-size: 1.25rem; color: var(--text-secondary);">
+        Everything you need to master your finances
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-xl); text-align: center;">
+        Learning Hub
+      </h2>
+      <div class="resources-grid">
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">📚</div>
+          <h3 class="resource-title">Financial Education</h3>
+          <p class="resource-description">
+            Comprehensive guides on budgeting, saving, investing, and financial planning.
+          </p>
+          <a href="#" class="resource-link">Explore Guides →</a>
+        </div>
+
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">📖</div>
+          <h3 class="resource-title">How-to Guides</h3>
+          <p class="resource-description">
+            Step-by-step tutorials to help you get the most out of FinFlow.
+          </p>
+          <a href="#" class="resource-link">View Tutorials →</a>
+        </div>
+
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">🎥</div>
+          <h3 class="resource-title">Video Tutorials</h3>
+          <p class="resource-description">
+            Watch video guides covering all features and best practices.
+          </p>
+          <a href="#" class="resource-link">Watch Videos →</a>
+        </div>
+
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">🎓</div>
+          <h3 class="resource-title">Webinars</h3>
+          <p class="resource-description">
+            Join live webinars with financial experts and product updates.
+          </p>
+          <a href="#" class="resource-link">Register Now →</a>
+        </div>
+
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">📝</div>
+          <h3 class="resource-title">Blog & Articles</h3>
+          <p class="resource-description">
+            Latest tips, news, and insights on personal finance and budgeting.
+          </p>
+          <a href="#" class="resource-link">Read Blog →</a>
+        </div>
+
+        <div class="resource-card fade-in-on-scroll">
+          <div class="resource-icon">💬</div>
+          <h3 class="resource-title">Community Forum</h3>
+          <p class="resource-description">
+            Connect with other users, ask questions, and share tips.
+          </p>
+          <a href="#" class="resource-link">Join Community →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-xl); text-align: center;">
+        Financial Calculators
+      </h2>
+      <div class="calculator-grid">
+        <div class="calculator-card fade-in-on-scroll">
+          <h3 class="calc-title">Budget Calculator</h3>
+          <input type="number" class="calc-input" id="budget-income" placeholder="Monthly Income ($)">
+          <input type="number" class="calc-input" id="budget-expenses" placeholder="Monthly Expenses ($)">
+          <button class="btn btn-primary" onclick="calculateBudget()" style="width: 100%;">Calculate</button>
+          <div class="calc-result" id="budget-result" style="display: none;">$0 remaining</div>
+        </div>
+
+        <div class="calculator-card fade-in-on-scroll">
+          <h3 class="calc-title">Debt Snowball Calculator</h3>
+          <input type="number" class="calc-input" id="debt-total" placeholder="Total Debt ($)">
+          <input type="number" class="calc-input" id="debt-payment" placeholder="Monthly Payment ($)">
+          <input type="number" class="calc-input" id="debt-interest" placeholder="Interest Rate (%)" step="0.1">
+          <button class="btn btn-primary" onclick="calculateDebt()" style="width: 100%;">Calculate</button>
+          <div class="calc-result" id="debt-result" style="display: none;">0 months</div>
+        </div>
+
+        <div class="calculator-card fade-in-on-scroll">
+          <h3 class="calc-title">Investment Calculator</h3>
+          <input type="number" class="calc-input" id="invest-principal" placeholder="Initial Investment ($)">
+          <input type="number" class="calc-input" id="invest-monthly" placeholder="Monthly Contribution ($)">
+          <input type="number" class="calc-input" id="invest-rate" placeholder="Annual Return (%)" step="0.1">
+          <input type="number" class="calc-input" id="invest-years" placeholder="Years">
+          <button class="btn btn-primary" onclick="calculateInvestment()" style="width: 100%;">Calculate</button>
+          <div class="calc-result" id="invest-result" style="display: none;">$0</div>
+        </div>
+
+        <div class="calculator-card fade-in-on-scroll">
+          <h3 class="calc-title">Tax Calculator</h3>
+          <input type="number" class="calc-input" id="tax-income" placeholder="Annual Income ($)">
+          <input type="number" class="calc-input" id="tax-deductions" placeholder="Deductions ($)">
+          <button class="btn btn-primary" onclick="calculateTax()" style="width: 100%;">Calculate</button>
+          <div class="calc-result" id="tax-result" style="display: none;">$0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: var(--space-3xl) 0; background: var(--bg-secondary); text-align: center;">
+    <div class="container">
+      <p style="color: var(--text-secondary);">&copy; 2025 FinFlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-on-scroll').forEach(el => observer.observe(el));
+
+    function calculateBudget() {
+      const income = parseFloat(document.getElementById('budget-income').value) || 0;
+      const expenses = parseFloat(document.getElementById('budget-expenses').value) || 0;
+      const remaining = income - expenses;
+      document.getElementById('budget-result').textContent = '$' + remaining.toLocaleString() + ' remaining';
+      document.getElementById('budget-result').style.display = 'block';
+    }
+
+    function calculateDebt() {
+      const total = parseFloat(document.getElementById('debt-total').value) || 0;
+      const payment = parseFloat(document.getElementById('debt-payment').value) || 0;
+      const rate = parseFloat(document.getElementById('debt-interest').value) || 0;
+      if (payment === 0) return;
+      const monthlyRate = rate / 100 / 12;
+      const months = Math.ceil(-Math.log(1 - (total * monthlyRate) / payment) / Math.log(1 + monthlyRate));
+      document.getElementById('debt-result').textContent = months + ' months';
+      document.getElementById('debt-result').style.display = 'block';
+    }
+
+    function calculateInvestment() {
+      const principal = parseFloat(document.getElementById('invest-principal').value) || 0;
+      const monthly = parseFloat(document.getElementById('invest-monthly').value) || 0;
+      const rate = parseFloat(document.getElementById('invest-rate').value) || 0;
+      const years = parseFloat(document.getElementById('invest-years').value) || 0;
+      const monthlyRate = rate / 100 / 12;
+      const months = years * 12;
+      let futureValue = principal * Math.pow(1 + monthlyRate, months);
+      if (monthly > 0) {
+        futureValue += monthly * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+      }
+      document.getElementById('invest-result').textContent = '$' + Math.round(futureValue).toLocaleString();
+      document.getElementById('invest-result').style.display = 'block';
+    }
+
+    function calculateTax() {
+      const income = parseFloat(document.getElementById('tax-income').value) || 0;
+      const deductions = parseFloat(document.getElementById('tax-deductions').value) || 0;
+      const taxable = Math.max(0, income - deductions);
+      // Simplified tax calculation (10% bracket)
+      const tax = taxable * 0.10;
+      document.getElementById('tax-result').textContent = '$' + Math.round(tax).toLocaleString();
+      document.getElementById('tax-result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+

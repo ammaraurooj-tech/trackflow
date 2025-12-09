@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ExpenseFlow</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body data-theme="light">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">💰 ExpenseFlow</div>
+            </div>
+            <nav class="sidebar-nav">
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> <span>Dashboard</span></a></li>
+                <li><a href="expenses.html" class="sidebar-link"><span class="sidebar-icon">💳</span> <span>Expenses</span></a></li>
+                <li><a href="budget.html" class="sidebar-link"><span class="sidebar-icon">📈</span> <span>Budget</span></a></li>
+                <li><a href="reports.html" class="sidebar-link active"><span class="sidebar-icon">📋</span> <span>Reports</span></a></li>
+                <li><a href="profile.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span> <span>Settings</span></a></li>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile" onclick="showUserMenu()">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role">Active</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary w-full" style="font-size: var(--text-sm);" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Reports & Analytics</h1>
+                    <p class="header-subtitle">Detailed financial insights and analysis</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn btn-secondary" onclick="toggleTheme()">🌙</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--spacing-6); margin-bottom: var(--spacing-12);">
+                <div class="chart-card">
+                    <h3 class="chart-title">Monthly Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Year-over-Year Growth</h3>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Key Metrics</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-6);">
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-2);">Average Monthly Spending</p>
+                            <p style="font-size: var(--text-3xl); font-weight: 700;">$3,255.00</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-2);">Highest Spending Category</p>
+                            <p style="font-size: var(--text-3xl); font-weight: 700;">Food (32%)</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-2);">Total Savings</p>
+                            <p style="font-size: var(--text-3xl); font-weight: 700;">$5,245.00</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-2);">Budget Adherence</p>
+                            <p style="font-size: var(--text-3xl); font-weight: 700;">87%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            Session.checkAuth();
+            const user = Session.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username || 'User';
+                document.getElementById('userAvatar').textContent = (user.username || 'U')[0].toUpperCase();
+            }
+            initCharts();
+        });
+
+        function initCharts() {
+            const compCtx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(compCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Spending',
+                        data: [2400, 2200, 2800, 2500, 3100, 3255, 2950],
+                        backgroundColor: '#2563EB'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2022', '2023', '2024', '2025'],
+                    datasets: [{
+                        label: 'Annual Spending',
+                        data: [28000, 35000, 39000, 32000],
+                        borderColor: '#0D9488',
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        function generateReport() {
+            Notification.success('Report generated! Download should start...');
+        }
+        function showUserMenu() { Notification.info('User menu coming soon'); }
+        function logout() { if (confirm('Are you sure?')) Session.logout(); }
+    </script>
+</body>
+</html>

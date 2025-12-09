@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-dashboard-body">
+    <!-- Admin Navigation -->
+    <nav class="admin-nav">
+        <div class="admin-nav-brand">
+            <div class="admin-nav-logo">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="admin-nav-title">
+                <h2>Admin Panel</h2>
+                <span>Expense Tracker</span>
+            </div>
+        </div>
+        
+        <div class="admin-nav-menu">
+            <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#users" class="nav-item" onclick="showSection('users')">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="#analytics" class="nav-item" onclick="showSection('analytics')">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#logs" class="nav-item" onclick="showSection('logs')">
+                <i class="fas fa-file-alt"></i>
+                <span>Logs</span>
+            </a>
+        </div>
+        
+        <div class="admin-nav-user">
+            <div class="admin-user-info">
+                <div class="admin-user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-user-details">
+                    <span class="admin-username">Admin</span>
+                    <span class="admin-role">System Administrator</span>
+                </div>
+            </div>
+            <div class="admin-nav-actions">
+                <button class="admin-btn admin-btn-outline" onclick="showProfile()">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="admin-btn admin-btn-danger" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="admin-section active">
+            <div class="admin-section-header">
+                <h1>System Overview</h1>
+                <p>Monitor system performance and user activity</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +12% this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">892</div>
+                        <div class="stat-label">Active Users</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +8% this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">$45,678</div>
+                        <div class="stat-label">Total Transactions</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +15% this month
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">System Uptime</div>
+                        <div class="stat-change neutral">
+                            <i class="fas fa-check"></i>
+                            All systems operational
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="admin-charts-row">
+                <div class="admin-chart-card">
+                    <div class="chart-header">
+                        <h3>User Growth</h3>
+                        <div class="chart-controls">
+                            <select class="chart-select">
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d" selected>Last 30 days</option>
+                                <option value="90d">Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="admin-chart-card">
+                    <div class="chart-header">
+                        <h3>Transaction Volume</h3>
+                        <div class="chart-controls">
+                            <select class="chart-select">
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d" selected>Last 30 days</option>
+                                <option value="90d">Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="transactionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="admin-activity-card">
+                <div class="card-header">
+                    <h3>Recent System Activity</h3>
+                    <button class="admin-btn admin-btn-sm admin-btn-outline">View All</button>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon user-login">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">User Login</div>
+                            <div class="activity-description">john_doe logged in from Chrome</div>
+                            <div class="activity-time">2 minutes ago</div>
+                        </div>
+                        <div class="activity-status success">Success</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon user-register">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">New User Registration</div>
+                            <div class="activity-description">jane_smith registered new account</div>
+                            <div class="activity-time">15 minutes ago</div>
+                        </div>
+                        <div class="activity-status success">Success</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon system-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">High Memory Usage</div>
+                            <div class="activity-description">Server memory usage at 85%</div>
+                            <div class="activity-time">1 hour ago</div>
+                        </div>
+                        <div class="activity-status warning">Warning</div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon system-info">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Database Backup</div>
+                            <div class="activity-description">Daily backup completed successfully</div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                        <div class="activity-status success">Success</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users-section" class="admin-section">
+            <div class="admin-section-header">
+                <h1>User Management</h1>
+                <p>Manage system users and permissions</p>
+            </div>
+
+            <div class="admin-users-card">
+                <div class="card-header">
+                    <h3>All Users</h3>
+                    <div class="card-actions">
+                        <button class="admin-btn admin-btn-primary" onclick="addUser()">
+                            <i class="fas fa-plus"></i>
+                            Add User
+                        </button>
+                        <button class="admin-btn admin-btn-outline" onclick="exportUsers()">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                </th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="user-checkbox"></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">A</div>
+                                        <div class="user-info">
+                                            <div class="user-name">admin</div>
+                                            <div class="user-email">admin@expensetracker.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge admin">Admin</span></td>
+                                <td><span class="status-badge online">Online</span></td>
+                                <td>2 minutes ago</td>
+                                <td>Jan 1, 2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit" onclick="editUser(1)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn delete" onclick="deleteUser(1)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="user-checkbox"></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">D</div>
+                                        <div class="user-info">
+                                            <div class="user-name">demo</div>
+                                            <div class="user-email">demo@expensetracker.com</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge user">User</span></td>
+                                <td><span class="status-badge offline">Offline</span></td>
+                                <td>1 hour ago</td>
+                                <td>Jan 15, 2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit" onclick="editUser(2)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn delete" onclick="deleteUser(2)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics-section" class="admin-section">
+            <div class="admin-section-header">
+                <h1>System Analytics</h1>
+                <p>Detailed system performance and usage analytics</p>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>User Activity Trends</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="userActivityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Transaction Patterns</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="transactionPatternChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="admin-section">
+            <div class="admin-section-header">
+                <h1>System Settings</h1>
+                <p>Configure system parameters and preferences</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h3>General Settings</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">System Name</label>
+                            <input type="text" class="form-input" value="Expense Tracker" placeholder="Enter system name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Default Currency</label>
+                            <select class="form-select">
+                                <option value="USD" selected>USD - US Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Session Timeout (minutes)</label>
+                            <input type="number" class="form-input" value="60" min="5" max="480">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h3>Security Settings</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Enable two-factor authentication
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Require strong passwords
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Enable IP whitelist
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logs Section -->
+        <section id="logs-section" class="admin-section">
+            <div class="admin-section-header">
+                <h1>System Logs</h1>
+                <p>Monitor system events and user activities</p>
+            </div>
+
+            <div class="logs-card">
+                <div class="card-header">
+                    <h3>Recent Logs</h3>
+                    <div class="log-filters">
+                        <select class="form-select">
+                            <option value="all">All Logs</option>
+                            <option value="error">Errors Only</option>
+                            <option value="warning">Warnings Only</option>
+                            <option value="info">Info Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="logs-container">
+                    <div class="log-entry error">
+                        <div class="log-time">2024-01-20 14:30:25</div>
+                        <div class="log-level">ERROR</div>
+                        <div class="log-message">Database connection timeout</div>
+                    </div>
+                    <div class="log-entry warning">
+                        <div class="log-time">2024-01-20 14:25:10</div>
+                        <div class="log-level">WARNING</div>
+                        <div class="log-message">High memory usage detected</div>
+                    </div>
+                    <div class="log-entry info">
+                        <div class="log-time">2024-01-20 14:20:45</div>
+                        <div class="log-level">INFO</div>
+                        <div class="log-message">User john_doe logged in</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

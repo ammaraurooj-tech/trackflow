@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features - FinFlow</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <style>
+    body { font-family: var(--font-sans); }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-fixed);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: var(--space-md) 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .navlinks {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .navlinks a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+    .navlinks a:hover { color: var(--primary); }
+    .hero-section {
+      padding: 8rem 0 4rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-lg);
+      line-height: 1.1;
+    }
+    .hero-description {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: var(--space-xl);
+    }
+    .feature-showcase {
+      padding: var(--space-3xl) 0;
+    }
+    .feature-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      margin-bottom: var(--space-3xl);
+    }
+    .feature-item:nth-child(even) {
+      direction: rtl;
+    }
+    .feature-item:nth-child(even) > * {
+      direction: ltr;
+    }
+    .feature-visual {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-2xl);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-content h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--text-primary);
+    }
+    .feature-content p {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--text-secondary);
+    }
+    .feature-list li::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: var(--success);
+      color: white;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .comparison-table {
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-xl);
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: var(--space-lg);
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+    td { color: var(--text-secondary); }
+    .check-mark { color: var(--success); font-weight: 700; }
+    .roi-calculator {
+      padding: var(--space-3xl) 0;
+    }
+    .calculator-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      box-shadow: var(--shadow-xl);
+    }
+    .calc-input-group {
+      margin-bottom: var(--space-xl);
+    }
+    .calc-input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--text-primary);
+    }
+    .calc-input-group input {
+      width: 100%;
+      padding: var(--space-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    .calc-result {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: var(--space-xl);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      margin-top: var(--space-xl);
+    }
+    .calc-result h3 {
+      font-size: 2rem;
+      margin-bottom: var(--space-sm);
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2rem; }
+      .feature-item {
+        grid-template-columns: 1fr;
+        direction: ltr !important;
+      }
+      .feature-item > * { direction: ltr !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">FinFlow</a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Powerful Features for Modern Finance</h1>
+        <p class="hero-description">
+          Discover how FinFlow's comprehensive feature set helps you take complete control of your financial life
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-showcase section">
+    <div class="container">
+      <div class="feature-item fade-in-on-scroll">
+        <div class="feature-visual">
+          <div style="font-size: 4rem;">🤖</div>
+        </div>
+        <div class="feature-content">
+          <h3>AI-Powered Analytics</h3>
+          <p>
+            Leverage advanced machine learning algorithms to get personalized insights into your spending patterns. 
+            Our AI analyzes your financial behavior and provides actionable recommendations.
+          </p>
+          <ul class="feature-list">
+            <li>Predictive spending analysis</li>
+            <li>Automated categorization</li>
+            <li>Smart budget suggestions</li>
+            <li>Anomaly detection</li>
+            <li>Goal optimization</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-item fade-in-on-scroll">
+        <div class="feature-visual">
+          <div style="font-size: 4rem;">🔒</div>
+        </div>
+        <div class="feature-content">
+          <h3>Bank-Grade Security</h3>
+          <p>
+            Your financial data is protected with military-grade encryption and security protocols. 
+            We use the same security standards as major financial institutions.
+          </p>
+          <ul class="feature-list">
+            <li>256-bit AES encryption</li>
+            <li>Two-factor authentication</li>
+            <li>Biometric login support</li>
+            <li>Regular security audits</li>
+            <li>SOC 2 Type II certified</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-item fade-in-on-scroll">
+        <div class="feature-visual">
+          <div style="font-size: 4rem;">🌍</div>
+        </div>
+        <div class="feature-content">
+          <h3>Multi-Currency Support</h3>
+          <p>
+            Track expenses in multiple currencies with real-time exchange rates. Perfect for travelers, 
+            international businesses, and global teams.
+          </p>
+          <ul class="feature-list">
+            <li>150+ currencies supported</li>
+            <li>Real-time exchange rates</li>
+            <li>Automatic conversion</li>
+            <li>Multi-currency reports</li>
+            <li>Historical rate tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-item fade-in-on-scroll">
+        <div class="feature-visual">
+          <div style="font-size: 4rem;">👥</div>
+        </div>
+        <div class="feature-content">
+          <h3>Team Collaboration</h3>
+          <p>
+            Manage shared budgets, split expenses, and collaborate with your team in real-time. 
+            Perfect for families, roommates, and business teams.
+          </p>
+          <ul class="feature-list">
+            <li>Shared budgets</li>
+            <li>Expense splitting</li>
+            <li>Real-time collaboration</li>
+            <li>Role-based permissions</li>
+            <li>Team analytics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-item fade-in-on-scroll">
+        <div class="feature-visual">
+          <div style="font-size: 4rem;">🔌</div>
+        </div>
+        <div class="feature-content">
+          <h3>API & Integrations</h3>
+          <p>
+            Connect FinFlow with your favorite tools and services. Extensive API and pre-built 
+            integrations make it easy to automate your financial workflow.
+          </p>
+          <ul class="feature-list">
+            <li>RESTful API</li>
+            <li>Webhook support</li>
+            <li>Bank connections (Plaid, Yodlee)</li>
+            <li>Accounting software integration</li>
+            <li>Custom integrations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-table section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-2xl);">
+        <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-md);">
+          Choose Your Plan
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1.125rem;">
+          Compare features across our pricing tiers
+        </p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free</th>
+              <th>Pro</th>
+              <th>Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Expense Tracking</td>
+              <td class="check-mark">✓</td>
+              <td class="check-mark">✓</td>
+              <td class="check-mark">✓</td>
+            </tr>
+            <tr>
+              <td>Basic Reports</td>
+              <td class="check-mark">✓</td>
+              <td class="check-mark">✓</td>
+              <td class="check-mark">✓</td>
+            </tr>
+            <tr>
+              <td>AI Analytics</td>
+              <td>—</td>
+              <td class="check-mark">✓</td>
+              <td class="check-mark">✓</td>
+            </tr>
+            <tr>
+              <td>Team Collaboration</td>
+              <td>—</td>
+              <td>Up to 5 members</td>
+              <td class="check-mark">Unlimited</td>
+            </tr>
+            <tr>
+              <td>API Access</td>
+              <td>—</td>
+              <td>Limited</td>
+              <td class="check-mark">Full Access</td>
+            </tr>
+            <tr>
+              <td>Priority Support</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="check-mark">✓</td>
+            </tr>
+            <tr>
+              <td>Custom Integrations</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="check-mark">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="roi-calculator section">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: var(--space-2xl);">
+        <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-md);">
+          ROI Calculator
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1.125rem;">
+          Calculate how much time and money FinFlow can save you
+        </p>
+      </div>
+      <div class="calculator-card">
+        <div class="calc-input-group">
+          <label>Monthly Expenses Tracked</label>
+          <input type="number" id="expenses" value="100" min="1">
+        </div>
+        <div class="calc-input-group">
+          <label>Time Spent on Manual Tracking (hours/month)</label>
+          <input type="number" id="time" value="10" min="0" step="0.5">
+        </div>
+        <div class="calc-input-group">
+          <label>Hourly Rate ($)</label>
+          <input type="number" id="rate" value="50" min="0">
+        </div>
+        <button class="btn btn-primary" onclick="calculateROI()" style="width: 100%;">
+          Calculate Savings
+        </button>
+        <div class="calc-result" id="result" style="display: none;">
+          <h3 id="savings">$0</h3>
+          <p>Estimated annual savings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: var(--space-3xl) 0; background: var(--bg-secondary); text-align: center;">
+    <div class="container">
+      <p style="color: var(--text-secondary);">&copy; 2025 FinFlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-on-scroll').forEach(el => observer.observe(el));
+
+    // ROI Calculator
+    function calculateROI() {
+      const expenses = parseInt(document.getElementById('expenses').value) || 0;
+      const time = parseFloat(document.getElementById('time').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      
+      const monthlySavings = time * rate;
+      const annualSavings = monthlySavings * 12;
+      
+      document.getElementById('savings').textContent = '$' + annualSavings.toLocaleString();
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+

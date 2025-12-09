@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login - ExpenseTracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a class="brand" href="index.html">ExpenseTracker</a>
+      <div class="auth-nav-links">
+        <a href="index.html">Home</a>
+        <a href="login.html" class="btn btn-outline">User Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page admin-auth-page">
+    <div class="container auth-card scroll-reveal">
+      <div class="auth-header">
+        <div class="auth-logo admin-logo">
+          <span class="logo-icon">⚙️</span>
+          <span class="logo-text">Admin Panel</span>
+        </div>
+        <h2 class="auth-title">Admin Login</h2>
+        <p class="auth-subtitle">Access administrative controls</p>
+      </div>
+
+      <form id="adminLoginForm" class="auth-form">
+        <!-- Username Only (Admin) -->
+        <div class="form-group">
+          <label class="form-label" for="adminUsername">Username</label>
+          <input 
+            type="text" 
+            id="adminUsername" 
+            name="username" 
+            class="form-input" 
+            placeholder="Enter admin username"
+            aria-label="Admin username"
+            required
+            autocomplete="off">
+          <span class="error-message" id="error-username"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <div class="password-input-container">
+            <input 
+              type="password" 
+              id="adminPassword" 
+              name="password" 
+              class="form-input" 
+              placeholder="Enter your password"
+              aria-label="Password"
+              required>
+            <button type="button" class="password-toggle" onclick="togglePassword('adminPassword')" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="error-message" id="error-password"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="btn btn-primary btn-full" type="submit" id="adminLoginBtn">
+          <span>Admin Login</span>
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+          </svg>
+        </button>
+
+        <!-- Loading Indicator -->
+        <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+          <div class="spinner"></div>
+          <p>Authenticating...</p>
+        </div>
+      </form>
+
+      <!-- Return to User Login -->
+      <div class="auth-footer">
+        <p>Not an admin? <a href="login.html" class="auth-link">User Login</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

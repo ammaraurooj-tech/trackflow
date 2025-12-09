@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ExpenseFlow</title>
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-theme="light">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">💰 ExpenseFlow</div>
+            </div>
+            <nav class="sidebar-nav">
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> <span>Dashboard</span></a></li>
+                <li><a href="expenses.html" class="sidebar-link"><span class="sidebar-icon">💳</span> <span>Expenses</span></a></li>
+                <li><a href="budget.html" class="sidebar-link"><span class="sidebar-icon">📈</span> <span>Budget</span></a></li>
+                <li><a href="reports.html" class="sidebar-link"><span class="sidebar-icon">📋</span> <span>Reports</span></a></li>
+                <li><a href="profile.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span> <span>Settings</span></a></li>
+                <li><a href="admin.html" class="sidebar-link active"><span class="sidebar-icon">👨‍💼</span> <span>Admin</span></a></li>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile" onclick="showUserMenu()">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Admin</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary w-full" style="font-size: var(--text-sm);" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Admin Dashboard</h1>
+                    <p class="header-subtitle">System overview and management</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="toggleTheme()">🌙</button>
+                </div>
+            </div>
+
+            <!-- System Overview Cards -->
+            <div class="overview-grid" style="margin-bottom: var(--spacing-12);">
+                <div class="overview-card">
+                    <div class="card-header-top">
+                        <div>
+                            <p class="card-label">Total Users</p>
+                            <div class="card-value">1,245</div>
+                        </div>
+                        <div class="card-icon-badge">👥</div>
+                    </div>
+                    <div class="card-change positive">
+                        <span>↑</span>
+                        <span>+45 this month</span>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-header-top">
+                        <div>
+                            <p class="card-label">Active Sessions</p>
+                            <div class="card-value">342</div>
+                        </div>
+                        <div class="card-icon-badge" style="background: var(--success);">🟢</div>
+                    </div>
+                    <div class="card-change positive">
+                        <span>✓</span>
+                        <span>System healthy</span>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-header-top">
+                        <div>
+                            <p class="card-label">Total Transactions</p>
+                            <div class="card-value">52,847</div>
+                        </div>
+                        <div class="card-icon-badge" style="background: var(--info);">📊</div>
+                    </div>
+                    <div class="card-change positive">
+                        <span>↑</span>
+                        <span>+2,340 today</span>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-header-top">
+                        <div>
+                            <p class="card-label">System Uptime</p>
+                            <div class="card-value">99.9%</div>
+                        </div>
+                        <div class="card-icon-badge" style="background: var(--success);">⚙️</div>
+                    </div>
+                    <div class="card-change positive">
+                        <span>✓</span>
+                        <span>No issues</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="card" style="margin-bottom: var(--spacing-12);">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Users</h3>
+                </div>
+                <div class="card-body">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th style="text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>john_doe</td>
+                                <td>john@example.com</td>
+                                <td>2 days ago</td>
+                                <td><span class="category-badge" style="background: var(--success); color: white;">Active</span></td>
+                                <td style="text-align: center;">
+                                    <button class="btn btn-secondary btn-sm">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>sarah_khan</td>
+                                <td>sarah@example.com</td>
+                                <td>5 days ago</td>
+                                <td><span class="category-badge" style="background: var(--success); color: white;">Active</span></td>
+                                <td style="text-align: center;">
+                                    <button class="btn btn-secondary btn-sm">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>mike_smith</td>
+                                <td>mike@example.com</td>
+                                <td>1 week ago</td>
+                                <td><span class="category-badge" style="background: var(--warning); color: white;">Inactive</span></td>
+                                <td style="text-align: center;">
+                                    <button class="btn btn-secondary btn-sm">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- System Logs -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">System Logs</h3>
+                </div>
+                <div class="card-body">
+                    <div style="border-left: 3px solid var(--success); padding-left: var(--spacing-4); margin-bottom: var(--spacing-4);">
+                        <p style="margin: 0 0 var(--spacing-1); font-weight: 600;">Database backup completed successfully</p>
+                        <p style="margin: 0; font-size: var(--text-sm); color: var(--text-secondary);">2 hours ago</p>
+                    </div>
+                    <div style="border-left: 3px solid var(--success); padding-left: var(--spacing-4); margin-bottom: var(--spacing-4);">
+                        <p style="margin: 0 0 var(--spacing-1); font-weight: 600;">New user registration spike detected</p>
+                        <p style="margin: 0; font-size: var(--text-sm); color: var(--text-secondary);">4 hours ago</p>
+                    </div>
+                    <div style="border-left: 3px solid var(--info); padding-left: var(--spacing-4); margin-bottom: var(--spacing-4);">
+                        <p style="margin: 0 0 var(--spacing-1); font-weight: 600;">System maintenance scheduled</p>
+                        <p style="margin: 0; font-size: var(--text-sm); color: var(--text-secondary);">Tomorrow at 2:00 AM</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            initTheme();
+            // Check admin status
+            await Session.checkAuth();
+            const user = Session.getUser();
+            if (!user || !user.is_admin) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+        function showUserMenu() { Notification.info('User menu coming soon'); }
+        function logout() { if (confirm('Are you sure?')) Session.logout(); }
+    </script>
+</body>
+</html>

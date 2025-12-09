@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ExpenseFlow</title>
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-theme="light">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">💰 ExpenseFlow</div>
+            </div>
+            <nav class="sidebar-nav">
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> <span>Dashboard</span></a></li>
+                <li><a href="expenses.html" class="sidebar-link"><span class="sidebar-icon">💳</span> <span>Expenses</span></a></li>
+                <li><a href="budget.html" class="sidebar-link"><span class="sidebar-icon">📈</span> <span>Budget</span></a></li>
+                <li><a href="reports.html" class="sidebar-link"><span class="sidebar-icon">📋</span> <span>Reports</span></a></li>
+                <li><a href="profile.html" class="sidebar-link active"><span class="sidebar-icon">⚙️</span> <span>Settings</span></a></li>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile" onclick="showUserMenu()">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role">Active</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary w-full" style="font-size: var(--text-sm);" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Settings</h1>
+                    <p class="header-subtitle">Manage your account and preferences</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="toggleTheme()">🌙</button>
+                </div>
+            </div>
+
+            <div style="max-width: 600px;">
+                <!-- Profile Section -->
+                <div class="card" style="margin-bottom: var(--spacing-12);">
+                    <div class="card-header">
+                        <h3 class="card-title">Profile Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="text-align: center; margin-bottom: var(--spacing-8);">
+                            <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: var(--text-4xl); margin: 0 auto var(--spacing-4);" id="profileAvatar">U</div>
+                            <button class="btn btn-secondary btn-sm">Upload Photo</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Your full name" value="John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="your@email.com" value="john@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+1 (555) 123-4567" value="+1 (555) 123-4567">
+                        </div>
+
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="card" style="margin-bottom: var(--spacing-12);">
+                    <div class="card-header">
+                        <h3 class="card-title">Preferences</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Theme</label>
+                            <select>
+                                <option>Light Mode</option>
+                                <option>Dark Mode</option>
+                                <option>System</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select>
+                                <option>USD - United States Dollar</option>
+                                <option>EUR - Euro</option>
+                                <option>GBP - British Pound</option>
+                                <option>INR - Indian Rupee</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select>
+                                <option>English</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>German</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary">Save Preferences</button>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="card" style="margin-bottom: var(--spacing-12);">
+                    <div class="card-header">
+                        <h3 class="card-title">Notifications</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-4) 0; border-bottom: 1px solid var(--border-primary);">
+                            <label style="margin: 0;">Email Notifications</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-4) 0; border-bottom: 1px solid var(--border-primary);">
+                            <label style="margin: 0;">Budget Alerts</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-4) 0;">
+                            <label style="margin: 0;">Weekly Summaries</label>
+                            <input type="checkbox">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="card" style="margin-bottom: var(--spacing-12);">
+                    <div class="card-header">
+                        <h3 class="card-title">Security</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-secondary w-full" style="margin-bottom: var(--spacing-4); text-align: left;">
+                            Change Password
+                        </button>
+                        <button class="btn btn-secondary w-full" style="margin-bottom: var(--spacing-4); text-align: left;">
+                            Two-Factor Authentication
+                        </button>
+                        <button class="btn btn-secondary w-full" style="text-align: left;">
+                            Login History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Danger Zone</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-6);">
+                            Deleting your account is permanent and cannot be undone. All your data will be erased.
+                        </p>
+                        <button class="btn btn-danger">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            Session.checkAuth();
+            const user = Session.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username || 'User';
+                document.getElementById('userAvatar').textContent = (user.username || 'U')[0].toUpperCase();
+                document.getElementById('profileAvatar').textContent = (user.username || 'U')[0].toUpperCase();
+            }
+        });
+        function showUserMenu() { Notification.info('User menu coming soon'); }
+        function logout() { if (confirm('Are you sure?')) Session.logout(); }
+    </script>
+</body>
+</html>

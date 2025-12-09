@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Planner - ExpenseFlow</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body data-theme="light">
+    <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">💰 ExpenseFlow</div>
+            </div>
+            <nav class="sidebar-nav">
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> <span>Dashboard</span></a></li>
+                <li><a href="expenses.html" class="sidebar-link"><span class="sidebar-icon">💳</span> <span>Expenses</span></a></li>
+                <li><a href="budget.html" class="sidebar-link active"><span class="sidebar-icon">📈</span> <span>Budget</span></a></li>
+                <li><a href="reports.html" class="sidebar-link"><span class="sidebar-icon">📋</span> <span>Reports</span></a></li>
+                <li><a href="profile.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span> <span>Settings</span></a></li>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile" onclick="showUserMenu()">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role">Active</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary w-full" style="font-size: var(--text-sm);" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Budget Planner</h1>
+                    <p class="header-subtitle">Set and manage your monthly budgets</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openBudgetModal()">+ Add Budget</button>
+                    <button class="btn btn-secondary" onclick="toggleTheme()">🌙</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-6);">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Food & Dining</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--spacing-4);">$500.00</p>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Spent: $320.00</span>
+                                <span>64%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 64%; background: var(--gradient-primary);"></div>
+                            </div>
+                        </div>
+                        <p style="margin-top: var(--spacing-4); color: var(--text-secondary); font-size: var(--text-sm);">Remaining: $180.00</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary btn-sm">Edit</button>
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Transportation</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--spacing-4);">$300.00</p>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Spent: $215.75</span>
+                                <span>72%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%; background: var(--warning);"></div>
+                            </div>
+                        </div>
+                        <p style="margin-top: var(--spacing-4); color: var(--text-secondary); font-size: var(--text-sm);">Remaining: $84.25</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary btn-sm">Edit</button>
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Entertainment</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--spacing-4);">$200.00</p>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>Spent: $25.00</span>
+                                <span>12%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 12%; background: var(--success);"></div>
+                            </div>
+                        </div>
+                        <p style="margin-top: var(--spacing-4); color: var(--text-secondary); font-size: var(--text-sm);">Remaining: $175.00</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary btn-sm">Edit</button>
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="budgetModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Budget</h3>
+                <button class="modal-close" onclick="Modal.close('budgetModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select required>
+                            <option value="">Select category</option>
+                            <option>Food & Dining</option>
+                            <option>Transportation</option>
+                            <option>Entertainment</option>
+                            <option>Utilities</option>
+                            <option>Health</option>
+                            <option>Shopping</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget Amount</label>
+                        <input type="number" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="Modal.close('budgetModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Budget</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            Session.checkAuth();
+            const user = Session.getUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.username || 'User';
+                document.getElementById('userAvatar').textContent = (user.username || 'U')[0].toUpperCase();
+            }
+        });
+        function openBudgetModal() { Modal.open('budgetModal'); }
+        function showUserMenu() { Notification.info('User menu coming soon'); }
+        function logout() { if (confirm('Are you sure?')) Session.logout(); }
+    </script>
+</body>
+</html>

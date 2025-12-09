@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - FinFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <style>
+    body { font-family: var(--font-sans); }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-fixed);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: var(--space-md) 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .navlinks {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .navlinks a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+    .navlinks a:hover { color: var(--primary); }
+    .hero-section {
+      padding: 8rem 0 4rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-lg);
+    }
+    .story-section {
+      padding: var(--space-3xl) 0;
+    }
+    .story-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .story-content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: var(--space-lg);
+    }
+    .story-content p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-xl);
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+    }
+    .team-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      margin: 0 auto var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .team-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .team-role {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-md);
+    }
+    .contact-section {
+      padding: var(--space-3xl) 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-xl);
+    }
+    .contact-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .contact-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+    }
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--text-primary);
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: var(--space-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">FinFlow</a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">About FinFlow</h1>
+      <p style="font-size: 1.25rem; opacity: 0.9;">
+        Empowering financial wellness for everyone
+      </p>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="container">
+      <div class="story-content fade-in-on-scroll">
+        <h2>Our Story</h2>
+        <p>
+          FinFlow was born from a simple belief: everyone deserves access to powerful financial tools 
+          that help them make informed decisions and achieve their goals. Founded in 2020, we've 
+          grown from a small team of financial enthusiasts to a trusted platform used by thousands 
+          of individuals and businesses worldwide.
+        </p>
+        <p>
+          Our mission is to democratize financial management by making sophisticated tools accessible, 
+          intuitive, and affordable. We combine cutting-edge technology with user-centered design 
+          to create solutions that truly make a difference in people's financial lives.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-xl); text-align: center;">
+        Our Values
+      </h2>
+      <div class="grid grid-3">
+        <div class="card fade-in-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: var(--space-md);">🎯</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-sm);">Mission-Driven</h3>
+          <p style="color: var(--text-secondary);">
+            We're committed to helping people achieve financial wellness and independence.
+          </p>
+        </div>
+        <div class="card fade-in-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: var(--space-md);">🔒</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-sm);">Security First</h3>
+          <p style="color: var(--text-secondary);">
+            Your financial data is protected with bank-level security and encryption.
+          </p>
+        </div>
+        <div class="card fade-in-on-scroll">
+          <div style="font-size: 3rem; margin-bottom: var(--space-md);">💡</div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-sm);">Innovation</h3>
+          <p style="color: var(--text-secondary);">
+            We continuously innovate to bring you the latest in financial technology.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-xl); text-align: center;">
+        Our Team
+      </h2>
+      <div class="team-grid">
+        <div class="team-card fade-in-on-scroll">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-name">John Smith</div>
+          <div class="team-role">CEO & Founder</div>
+        </div>
+        <div class="team-card fade-in-on-scroll">
+          <div class="team-avatar">👩‍💼</div>
+          <div class="team-name">Sarah Johnson</div>
+          <div class="team-role">CTO</div>
+        </div>
+        <div class="team-card fade-in-on-scroll">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-name">Mike Chen</div>
+          <div class="team-role">Lead Developer</div>
+        </div>
+        <div class="team-card fade-in-on-scroll">
+          <div class="team-avatar">👩‍🎨</div>
+          <div class="team-name">Emily Davis</div>
+          <div class="team-role">Head of Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-xl); text-align: center;">
+        Get in Touch
+      </h2>
+      <div class="contact-grid" style="margin-bottom: var(--space-3xl);">
+        <div class="contact-card fade-in-on-scroll">
+          <div class="contact-icon">💬</div>
+          <h3 class="contact-title">Live Chat Support</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Chat with our support team in real-time
+          </p>
+          <button class="btn btn-primary">Start Chat</button>
+        </div>
+        <div class="contact-card fade-in-on-scroll">
+          <div class="contact-icon">📧</div>
+          <h3 class="contact-title">Email Us</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            support@finflow.com
+          </p>
+          <a href="mailto:support@finflow.com" class="btn btn-secondary">Send Email</a>
+        </div>
+        <div class="contact-card fade-in-on-scroll">
+          <div class="contact-icon">💼</div>
+          <h3 class="contact-title">Sales Inquiry</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-md);">
+            Interested in enterprise solutions?
+          </p>
+          <button class="btn btn-primary">Contact Sales</button>
+        </div>
+      </div>
+
+      <div class="contact-form fade-in-on-scroll">
+        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-lg); text-align: center;">
+          Send us a Message
+        </h3>
+        <form>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: var(--space-3xl) 0; background: var(--bg-secondary); text-align: center;">
+    <div class="container">
+      <p style="color: var(--text-secondary);">&copy; 2025 FinFlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-on-scroll').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+

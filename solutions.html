@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions - FinFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <style>
+    body { font-family: var(--font-sans); }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-fixed);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: var(--space-md) 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .navlinks {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .navlinks a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+    .navlinks a:hover { color: var(--primary); }
+    .hero-section {
+      padding: 8rem 0 4rem;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      color: white;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-lg);
+    }
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-2xl);
+      padding: var(--space-3xl) 0;
+    }
+    .solution-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl);
+      transition: all var(--transition-base);
+      cursor: pointer;
+    }
+    .solution-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+    .solution-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-lg);
+    }
+    .solution-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--text-primary);
+    }
+    .solution-description {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+    .solution-features {
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .solution-features li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+    .solution-features li::before {
+      content: '→';
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .use-case-section {
+      padding: var(--space-3xl) 0;
+      background: var(--bg-secondary);
+    }
+    .use-case-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      margin-bottom: var(--space-3xl);
+    }
+    .use-case-content h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .use-case-content p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2rem; }
+      .solutions-grid { grid-template-columns: 1fr; }
+      .use-case-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">FinFlow</a>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">Solutions for Every Need</h1>
+      <p style="font-size: 1.25rem; opacity: 0.9;">
+        Whether you're managing personal finances or running a business, FinFlow has the perfect solution for you
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="solutions-grid">
+        <div class="solution-card fade-in-on-scroll">
+          <div class="solution-icon">👤</div>
+          <h3 class="solution-title">For Individuals</h3>
+          <p class="solution-description">
+            Take control of your personal finances with powerful budgeting tools and insights.
+          </p>
+          <ul class="solution-features">
+            <li>Budget Planning</li>
+            <li>Debt Management</li>
+            <li>Investment Tracking</li>
+            <li>Retirement Planning</li>
+          </ul>
+        </div>
+
+        <div class="solution-card fade-in-on-scroll">
+          <div class="solution-icon">🏢</div>
+          <h3 class="solution-title">For Businesses</h3>
+          <p class="solution-description">
+            Streamline expense management and budgeting for your entire organization.
+          </p>
+          <ul class="solution-features">
+            <li>Expense Management</li>
+            <li>Team Budgeting</li>
+            <li>Approval Workflows</li>
+            <li>Receipt Management</li>
+          </ul>
+        </div>
+
+        <div class="solution-card fade-in-on-scroll">
+          <div class="solution-icon">💼</div>
+          <h3 class="solution-title">For Finance Teams</h3>
+          <p class="solution-description">
+            Advanced tools for finance professionals managing complex budgets and reporting.
+          </p>
+          <ul class="solution-features">
+            <li>Multi-department Budgets</li>
+            <li>Real-time Reporting</li>
+            <li>Audit Trails</li>
+            <li>Compliance Tools</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="use-case-section">
+    <div class="container">
+      <div class="use-case-item fade-in-on-scroll">
+        <div class="use-case-content">
+          <h3>Personal Finance</h3>
+          <p>
+            Manage your personal budget, track expenses, and achieve your financial goals. 
+            Get insights into your spending patterns and receive personalized recommendations 
+            to save more money.
+          </p>
+          <ul class="solution-features">
+            <li>Track daily expenses effortlessly</li>
+            <li>Set and monitor budget goals</li>
+            <li>Get AI-powered savings tips</li>
+            <li>Plan for major purchases</li>
+          </ul>
+          <a href="signup.html" class="btn btn-primary" style="margin-top: var(--space-lg);">
+            Get Started Free
+          </a>
+        </div>
+        <div style="background: var(--bg-primary); padding: var(--space-2xl); border-radius: var(--radius-xl); text-align: center;">
+          <div style="font-size: 5rem;">💰</div>
+        </div>
+      </div>
+
+      <div class="use-case-item fade-in-on-scroll">
+        <div style="background: var(--bg-primary); padding: var(--space-2xl); border-radius: var(--radius-xl); text-align: center;">
+          <div style="font-size: 5rem;">🏢</div>
+        </div>
+        <div class="use-case-content">
+          <h3>Small Business</h3>
+          <p>
+            Perfect for small businesses looking to streamline expense tracking and budgeting. 
+            Manage team expenses, track project costs, and generate comprehensive financial reports.
+          </p>
+          <ul class="solution-features">
+            <li>Team expense management</li>
+            <li>Project-based budgeting</li>
+            <li>Receipt scanning and storage</li>
+            <li>Tax-ready reports</li>
+          </ul>
+          <a href="signup.html" class="btn btn-primary" style="margin-top: var(--space-lg);">
+            Start Free Trial
+          </a>
+        </div>
+      </div>
+
+      <div class="use-case-item fade-in-on-scroll">
+        <div class="use-case-content">
+          <h3>Freelancers</h3>
+          <p>
+            Track business expenses, manage invoices, and prepare for tax season. 
+            Separate personal and business finances with ease.
+          </p>
+          <ul class="solution-features">
+            <li>Business vs personal separation</li>
+            <li>Mileage tracking</li>
+            <li>Quarterly tax estimates</li>
+            <li>Income and expense reports</li>
+          </ul>
+          <a href="signup.html" class="btn btn-primary" style="margin-top: var(--space-lg);">
+            Try Free
+          </a>
+        </div>
+        <div style="background: var(--bg-primary); padding: var(--space-2xl); border-radius: var(--radius-xl); text-align: center;">
+          <div style="font-size: 5rem;">🎨</div>
+        </div>
+      </div>
+
+      <div class="use-case-item fade-in-on-scroll">
+        <div style="background: var(--bg-primary); padding: var(--space-2xl); border-radius: var(--radius-xl); text-align: center;">
+          <div style="font-size: 5rem;">👥</div>
+        </div>
+        <div class="use-case-content">
+          <h3>Enterprise Teams</h3>
+          <p>
+            Advanced features for large organizations with complex financial needs. 
+            Multi-level approvals, department budgets, and enterprise-grade security.
+          </p>
+          <ul class="solution-features">
+            <li>Role-based access control</li>
+            <li>Multi-level approval workflows</li>
+            <li>Department budget allocation</li>
+            <li>Advanced analytics and reporting</li>
+          </ul>
+          <a href="about.html" class="btn btn-primary" style="margin-top: var(--space-lg);">
+            Contact Sales
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: var(--space-3xl) 0; background: var(--bg-secondary); text-align: center;">
+    <div class="container">
+      <p style="color: var(--text-secondary);">&copy; 2025 FinFlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-on-scroll').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+

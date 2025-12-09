@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Expense Tracker</title>
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="admin-login-body">
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-header">
+                <div class="admin-logo">
+                    <div class="admin-logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="admin-logo-text">
+                        <h1>Admin Panel</h1>
+                        <p>Expense Tracker Management</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-login-form">
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label for="adminUsername" class="form-label">
+                            <i class="fas fa-user-shield"></i>
+                            Admin Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="adminUsername" 
+                            name="username" 
+                            class="form-input" 
+                            placeholder="Enter admin username"
+                            required
+                        >
+                        <div id="username-error" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Admin Password
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="adminPassword" 
+                                name="password" 
+                                class="form-input" 
+                                placeholder="Enter admin password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                            </button>
+                        </div>
+                        <div id="password-error" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe" name="remember_me">
+                            <span class="checkmark"></span>
+                            Remember me for 30 days
+                        </label>
+                    </div>
+
+                    <button type="submit" class="admin-login-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Access Admin Panel</span>
+                        <div class="btn-loading" id="btnLoading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="admin-login-footer">
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Admin Access</span>
+                </div>
+                <div class="back-to-main">
+                    <a href="login.php" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Main Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-login-sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <h2>Admin Features</h2>
+                    <p>Complete system management</p>
+                </div>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>User Management</h4>
+                            <p>Manage all system users</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <div>
+                            <h4>Analytics Dashboard</h4>
+                            <p>System-wide statistics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <h4>System Settings</h4>
+                            <p>Configure application settings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <div>
+                            <h4>Database Management</h4>
+                            <p>Monitor and maintain database</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('adminPassword');
+            const toggleIcon = document.getElementById('passwordToggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Admin login form handling
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const loginBtn = document.getElementById('loginBtn');
+            const btnLoading = document.getElementById('btnLoading');
+            
+            // Show loading state
+            loginBtn.disabled = true;
+            btnLoading.style.display = 'inline-block';
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Simulate admin login (replace with actual API call)
+            setTimeout(() => {
+                const username = formData.get('username');
+                const password = formData.get('password');
+                
+                if (username === 'admin' && password === 'admin123') {
+                    Swal.fire({
+                        title: 'Access Granted!',
+                        text: 'Welcome to Admin Panel',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = 'admin_dashboard.html';
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Access Denied',
+                        text: 'Invalid admin credentials',
+                        icon: 'error',
+                        confirmButtonText: 'Try Again'
+                    });
+                }
+                
+                // Reset button state
+                loginBtn.disabled = false;
+                btnLoading.style.display = 'none';
+            }, 1500);
+        }
+
+        // Clear error messages
+        function clearErrors() {
+            document.getElementById('username-error').textContent = '';
+            document.getElementById('password-error').textContent = '';
+        }
+
+        // Real-time validation
+        document.getElementById('adminUsername').addEventListener('input', function() {
+            const username = this.value;
+            const errorElement = document.getElementById('username-error');
+            
+            if (username.length > 0 && username.length < 3) {
+                errorElement.textContent = 'Username must be at least 3 characters';
+            } else {
+                errorElement.textContent = '';
+            }
+        });
+
+        document.getElementById('adminPassword').addEventListener('input', function() {
+            const password = this.value;
+            const errorElement = document.getElementById('password-error');
+            
+            if (password.length > 0 && password.length < 6) {
+                errorElement.textContent = 'Password must be at least 6 characters';
+            } else {
+                errorElement.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

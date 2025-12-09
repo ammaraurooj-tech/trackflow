@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - FinFlow</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-2: #6a5ff9;
+            --primary-light: #818cf8;
+            --bg: #f9fafb; /* match main --bg-primary */
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+        }
+        .hero {
+            position: relative;
+            padding: 64px 56px;
+            background: radial-gradient(120% 120% at 10% 20%, #f3f0ff 0%, #edeafc 40%, #e5e7ff 70%, #ffffff 100%);
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(60% 60% at 30% 20%, rgba(91,78,230,0.14), transparent 60%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; max-width: 520px; z-index: 1; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(91,78,230,0.1);
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        h1 { font-size: 42px; line-height: 1.1; margin-bottom: 16px; }
+        .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 28px; }
+        .checks { display: grid; gap: 14px; margin-top: 12px; }
+        .check {
+            display: flex; align-items: center; gap: 12px;
+            font-weight: 600; color: #1f2937; font-size: 16px;
+        }
+        .check span {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: #e8f7f0; color: var(--success);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 700;
+        }
+        .form-wrap {
+            background: var(--card);
+            padding: 64px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(17,24,39,0.08);
+        }
+        .form-card { width: 100%; max-width: 520px; }
+        .header {
+            margin-bottom: 28px;
+        }
+        .header h2 { font-size: 32px; margin-bottom: 6px; }
+        .header p { color: var(--muted); font-size: 16px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 10px; color: #1f2937; }
+        .input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            background: #fafafa;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(91,78,230,0.12);
+        }
+        .field {
+            position: relative;
+        }
+        .field .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 18px;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 18px;
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4px 0 14px;
+            font-size: 14px;
+        }
+        .checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+        .checkbox input { width: 18px; height: 18px; accent-color: var(--primary); }
+        .link { color: var(--primary); font-weight: 600; text-decoration: none; }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 18px 35px rgba(91,78,230,0.25);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            border-left: 4px solid;
+        }
+        .alert.error { background: #fef2f2; color: #b91c1c; border-color: #f87171; }
+        .alert.success { background: #ecfdf3; color: #15803d; border-color: #34d399; }
+        @media (max-width: 1024px) {
+            .page { grid-template-columns: 1fr; }
+            .hero { display: none; }
+            .form-wrap { padding: 48px 32px; }
+        }
+        @media (max-width: 600px) {
+            .form-wrap { padding: 32px 22px; }
+            h1 { font-size: 32px; }
+            .header h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">FinFlow — Smart Expense Manager</div>
+                <h1>Start Your Financial Journey Today</h1>
+                <p class="subtitle">Join thousands of users who have transformed their relationship with money using FinFlow.</p>
+                <div class="checks">
+                    <div class="check"><span>✓</span> Track unlimited transactions</div>
+                    <div class="check"><span>✓</span> Beautiful visual reports</div>
+                    <div class="check"><span>✓</span> Smart category suggestions</div>
+                    <div class="check"><span>✓</span> Multi-device sync</div>
+                    <div class="check"><span>✓</span> Bank-level security</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-wrap">
+            <div class="form-card">
+                <div class="header">
+                    <h2>Welcome back</h2>
+                    <p>Start your 14-day free trial. No credit card required.</p>
+                </div>
+
+                <div id="errorMessage" class="alert error"></div>
+                <div id="successMessage" class="alert success"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <input type="hidden" id="csrf" name="csrf">
+
+                    <div class="form-group">
+                        <label for="username">Email</label>
+                        <div class="field">
+                            <span class="icon">✉️</span>
+                            <input class="input" type="text" id="username" name="username" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="field">
+                            <span class="icon">🔒</span>
+                            <input class="input" type="password" id="password" name="password" placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a class="link" href="#" onclick="showError('Password reset not implemented yet'); return false;">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn">Sign In</button>
+                </form>
+
+                <div style="margin-top:12px; display:flex; gap:8px;">
+                    <button id="demoLoginBtn" class="btn btn-secondary" type="button">Use Demo Account</button>
+                </div>
+
+                <div class="footer" style="margin-top:10px;">
+                    Don't have an account? <a class="link" href="signup.html">Create one</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const toggle = document.querySelector('.toggle-password');
+            if (input.type === 'password') {
+                input.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        }
+
+        function showError(message) {
+            const el = document.getElementById('errorMessage');
+            el.textContent = '❌ ' + message;
+            el.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+        function showSuccess(message) {
+            const el = document.getElementById('successMessage');
+            el.textContent = '✅ ' + message;
+            el.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const csrfToken = document.getElementById('csrf').value;
+
+            if (!username) return showError('Please enter your email or username');
+            if (!password) return showError('Please enter your password');
+
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+
+            try {
+                const res = await fetch('php/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        username_or_email: username,
+                        password,
+                        remember_me: remember,
+                        csrf: csrfToken
+                    })
+                });
+                
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    let errorData;
+                    try {
+                        errorData = JSON.parse(errorText);
+                    } catch {
+                        errorData = { message: `Server error (${res.status}): ${errorText.substring(0, 100)}` };
+                    }
+                    throw new Error(errorData.message || `HTTP ${res.status}`);
+                }
+                
+                const data = await res.json();
+                if (data.success) {
+                    if (remember) localStorage.setItem('savedUsername', username);
+                    else localStorage.removeItem('savedUsername');
+                    showSuccess('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 500);
+                } else {
+                    showError(data.message || 'Login failed. Please check your credentials.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign In';
+                }
+            } catch (e) {
+                console.error('Login error:', e);
+                let errorMsg = 'Network error. Please try again.';
+                if (e.message) {
+                    errorMsg += ' (' + e.message + ')';
+                }
+                showError(errorMsg);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+            }
+        }
+
+        async function loadCsrf() {
+            try {
+                const res = await fetch('api/auth/csrf.php', { credentials: 'include' });
+                const data = await res.json();
+                if (data.token) document.getElementById('csrf').value = data.token;
+            } catch (e) {
+                console.error('CSRF load failed', e);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedUsername = localStorage.getItem('savedUsername');
+            if (savedUsername) {
+                document.getElementById('username').value = savedUsername;
+                document.getElementById('remember').checked = true;
+            }
+            loadCsrf();
+        });
+    </script>
+    <script>
+        // Demo account quick access: seeds demo user and transactions in localStorage
+        (function(){
+            function seedDemoAndRedirect(){
+                try {
+                    const demoUser = { id: 'demo', username: 'demo', fullname: 'Demo User', email: 'demo@local' };
+                    localStorage.setItem('et_current', demoUser.id);
+                    localStorage.setItem('et_user_' + demoUser.id, JSON.stringify(demoUser));
+
+                    const sampleTxns = [
+                        { amount: 120.00, type: 'income', category: 'Salary', date: new Date().toISOString().slice(0,10), desc: 'Demo salary' },
+                        { amount: 25.50, type: 'expense', category: 'Coffee', date: new Date().toISOString().slice(0,10), desc: 'Cafe' },
+                        { amount: 60.00, type: 'expense', category: 'Groceries', date: new Date().toISOString().slice(0,10), desc: 'Weekly groceries' }
+                    ];
+                    localStorage.setItem('et_txns_' + demoUser.id, JSON.stringify(sampleTxns));
+
+                    // Optional: set saved username for login UX
+                    localStorage.setItem('savedUsername', demoUser.username);
+
+                    // Redirect to dashboard
+                    window.location.href = 'dashboard.html';
+                } catch (e) {
+                    console.error('Demo setup failed', e);
+                    alert('Unable to start demo. Please try again.');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('demoLoginBtn');
+                if (btn) btn.addEventListener('click', seedDemoAndRedirect);
+            });
+        })();
+    </script>
+</body>
+</html>
